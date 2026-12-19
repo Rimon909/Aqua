@@ -10,8 +10,12 @@ jobs:
 
       - name: Auto-extract project zip
         run: |
+          echo "Files in repo:"; find . -not -path "./.git/*" -type f | head -50
+          ZIP=$(find . -iname "*.zip" -not -path "./.git/*" -not -path "./proj/*" | head -1)
+          if [ -z "$ZIP" ]; then echo "ERROR: no .zip file found in the repo"; exit 1; fi
+          echo "Using $ZIP"
           mkdir -p proj
-          unzip -o Aqua.zip -d proj
+          unzip -o "$ZIP" -d proj
           ROOT=$(dirname "$(find proj -name settings.gradle.kts | head -1)")
           echo "ROOT=$ROOT" >> "$GITHUB_ENV"
 
